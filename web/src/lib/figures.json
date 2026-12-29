@@ -1,0 +1,42 @@
+{
+  "tabular": {
+    "url": "https://docs.nvidia.com/sdgm/_fern-files/nvidia-sdgm.docs.buildwithfern.com/6ca395a3b8feaf3dca70211cf0b1560d3a5be260f2860a3b4398dfb0760471e9/_dot_dot_/images/structured-data-models/kumo_tabular_light.svg",
+    "anchor": "how-kumo-tabular-works",
+    "sha256": "6ca395a3b8feaf3dca70211cf0b1560d3a5be260f2860a3b4398dfb0760471e9"
+  },
+  "relational": {
+    "url": "https://docs.nvidia.com/sdgm/_fern-files/nvidia-sdgm.docs.buildwithfern.com/96b852c1c3fc9377257d21193e494360ca89593c16b75c64b5452b2c6f7cc28b/_dot_dot_/images/structured-data-models/kumo_relational_light.svg",
+    "anchor": "how-it-works",
+    "sha256": "96b852c1c3fc9377257d21193e494360ca89593c16b75c64b5452b2c6f7cc28b"
+  },
+  "anomaly": {
+    "url": "https://docs.nvidia.com/sdgm/_fern-files/_img/c9036d267348879c08893f5926f381cdadd8b7fb2965d96c240c87e488b06da3.webp",
+    "anchor": "how-it-works",
+    "sha256": "d2f8dfb4aa0b3b169efc316e6eb7f5c354735794e252365ab7a84659a3187ac5"
+  },
+  "forecast": {
+    "url": "https://docs.nvidia.com/sdgm/_fern-files/_img/945e7bf679f07472344181436c861380745cf50a1fac2e52aad8c2cd0cca7ff4.webp",
+    "anchor": "how-it-works",
+    "sha256": "568f1c6a245f49e5bfe454b043d296daac4912541e0167eab4ca92e8567e307b"
+  },
+  "transaction": {
+    "url": "https://docs.nvidia.com/sdgm/_fern-files/nvidia-sdgm.docs.buildwithfern.com/0cddfe26f54380a641395f2cecc580e9bf45cfed8af6c082e9cdb245a2cfda8b/_dot_dot_/images/structured-data-models/kumo_transaction_overview_light.png",
+    "anchor": "how-a-txfm-works",
+    "sha256": "0cddfe26f54380a641395f2cecc580e9bf45cfed8af6c082e9cdb245a2cfda8b"
+  },
+  "tabular-language-predictor": {
+    "url": "https://docs.nvidia.com/sdgm/_fern-files/_img/f13459c41d959ffbdb0322a3ddb36866c5741ca2316fec1796bba4606223d858.webp",
+    "anchor": "how-tlp-works",
+    "sha256": "b058c6bacc06387721ca833bdbb9755f1d02cd8811ac5e8a568042f39880bc42"
+  },
+  "engine": {
+    "url": "https://docs.nvidia.com/sdgm/_fern-files/nvidia-sdgm.docs.buildwithfern.com/2b1686bf5fd960ac7681c0756cb48df00d293a281f3ad564e9925ecfafcd3326/_dot_dot_/images/diagrams/engine-overview-architecture.svg",
+    "anchor": "model-training-and-inference",
+    "sha256": "2b1686bf5fd960ac7681c0756cb48df00d293a281f3ad564e9925ecfafcd3326"
+  },
+  "transaction-detail": {
+    "url": "https://docs.nvidia.com/sdgm/_fern-files/nvidia-sdgm.docs.buildwithfern.com/336364ae55a94dbd7bfbf682a6663878c1e0eefd01cd2d88080979203f6bd1da/_dot_dot_/images/structured-data-models/kumo_transaction_two_tier_light.png",
+    "anchor": "how-a-txfm-works",
+    "sha256": "336364ae55a94dbd7bfbf682a6663878c1e0eefd01cd2d88080979203f6bd1da"
+  }
+}

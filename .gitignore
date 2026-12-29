@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.env*
+web/node_modules/
+web/.svelte-kit/
+web/build/
+web/test-results/
+runs/
+data/*.txt
+
+/data/microsoft/
+
+.venv-*/
+/data/figures/

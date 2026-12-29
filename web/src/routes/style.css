@@ -1,0 +1,1884 @@
+html {
+  scrollbar-gutter: stable;
+  color-scheme: dark;
+  background: light-dark(#f3f5f8, #101b23);
+}
+html[data-theme="light"] {
+  color-scheme: light;
+}
+body {
+  margin: 0;
+}
+#kumo-guide {
+  color-scheme: inherit;
+  --bg: light-dark(#fff, #19252e);
+  --ink: light-dark(#233346, #e5eff9);
+  --mut: light-dark(#566b80, #b6c8de);
+  --line: light-dark(#d8e0ea, #374959);
+  --tone: light-dark(#f3f5f8, #101b23);
+  --accent: light-dark(#207974, #84d9cd);
+  --green: light-dark(#32978d, #5ebdb3);
+  --pale: light-dark(#f2f8f6, #142828);
+  --edge: light-dark(#a9d7cd, #33645f);
+  --tint: light-dark(#e8f3f0, #183533);
+  --link: light-dark(#08699d, #8cc9fd);
+  --alt: light-dark(#875410, #f4c27b);
+  --warm: light-dark(#fff4db, #3c3020);
+  --f: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --canvas: light-dark(#fbfdfe, #132029);
+  --dots: light-dark(#d4dfe5, #334654);
+  background: var(--tone);
+  color: var(--ink);
+  font: 14px/1.5 var(--f);
+  text-align: left;
+  min-height: 100vh;
+  container: kl / inline-size;
+  overflow-wrap: anywhere;
+}
+#kumo-guide * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+#kumo-guide :is(p, h1, h2, h3, figure, table) {
+  color: inherit;
+  font: inherit;
+  margin: 0;
+}
+#kumo-guide :is(button, a, select) {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  white-space: normal;
+  letter-spacing: normal;
+}
+#kumo-guide button {
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+}
+#kumo-guide :is(button, a, select):focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+#kumo-guide :is(a, button):hover {
+  color: var(--accent);
+}
+#kumo-guide a {
+  color: var(--link);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 540;
+}
+#kumo-guide a:hover {
+  text-decoration: underline;
+}
+#kumo-guide :is(b, strong) {
+  font-weight: 630;
+}
+#kumo-guide h1 {
+  line-height: 1.19;
+  text-wrap: pretty;
+}
+#kumo-guide h2 {
+  line-height: 1.23;
+}
+#kumo-guide .kbar {
+  display: flex;
+  align-items: center;
+  gap: clamp(5px, 1cqw, 12px);
+  padding: 0 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+#kumo-guide .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  padding-block: 12px;
+  line-height: 1.3;
+  font-weight: 635;
+  font-size: clamp(14px, 1.45cqw, 17px);
+  letter-spacing: -0.028em;
+}
+#kumo-guide .logo small {
+  display: block;
+  margin-top: 2px;
+  color: var(--mut);
+  font: 11px/1.4 var(--mono);
+  letter-spacing: 0.015em;
+}
+#kumo-guide .app-version {
+  flex: none;
+  font: 11px/1.4 var(--mono);
+  letter-spacing: 0.04em;
+  padding: 4px 6px;
+  color: var(--accent);
+  border: 1px solid var(--edge);
+  background: var(--tint);
+  border-radius: 3px;
+}
+#kumo-guide nav {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 9px 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+#kumo-guide nav button {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 510;
+  color: var(--mut);
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+#kumo-guide nav button span {
+  font: 11px var(--mono);
+  opacity: 0.75;
+}
+#kumo-guide nav button:hover,
+#kumo-guide .theme:hover {
+  background: var(--tone);
+  color: var(--accent);
+}
+#kumo-guide nav button[aria-current="page"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+#kumo-guide .theme {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: var(--mut);
+  border-radius: 6px;
+}
+@container kl (max-width:1040px) {
+  #kumo-guide nav {
+    gap: 4px;
+  }
+  #kumo-guide nav button {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+}
+@container kl (max-width:660px) {
+  #kumo-guide .kbar,
+  #kumo-guide nav {
+    padding-inline: 9px;
+  }
+  #kumo-guide .logo {
+    gap: 6px;
+  }
+  #kumo-guide .logo svg {
+    flex: none;
+  }
+  #kumo-guide nav {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  #kumo-guide nav button {
+    font-size: clamp(11px, 3.1cqw, 12px);
+    padding: 7px clamp(4px, 1.7cqw, 10px);
+    justify-content: center;
+  }
+  #kumo-guide nav button span {
+    display: none;
+  }
+}
+@container kl (max-width:560px) {
+  #kumo-guide nav button {
+    flex: 1 1 27%;
+    text-align: center;
+  }
+  #kumo-guide nav button:nth-child(2) {
+    flex-basis: 38%;
+  }
+  #kumo-guide nav button:nth-child(n + 4) {
+    flex-basis: 45%;
+  }
+}
+#kumo-guide .pad {
+  display: grid;
+}
+#kumo-guide .stack {
+  display: grid;
+  gap: 9px;
+  align-content: start;
+}
+#kumo-guide .row {
+  display: flex;
+  align-items: center;
+  gap: 9px 14px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+#kumo-guide .over {
+  color: var(--accent);
+  font-weight: 620;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+#kumo-guide .mut {
+  color: var(--mut);
+  font-size: 14px;
+  line-height: 1.53;
+  max-width: 69ch;
+}
+#kumo-guide .sm {
+  font-size: 12px;
+  color: var(--mut);
+  font-weight: 440;
+  line-height: 1.45;
+}
+#kumo-guide .cap {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 620;
+}
+#kumo-guide .ico {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  display: block;
+  color: var(--accent);
+}
+#kumo-guide .go,
+#kumo-guide .secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 580;
+  padding: 10px 14px;
+  background: var(--ink);
+  border-radius: 7px;
+  color: var(--bg);
+}
+#kumo-guide .secondary {
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--bg);
+}
+#kumo-guide .secondary:hover {
+  border-color: var(--green);
+}
+#kumo-guide .textButton {
+  font-size: 13px;
+  color: var(--link);
+  font-weight: 540;
+  padding: 4px 0;
+}
+#kumo-guide .note {
+  border-left: 3px solid var(--green);
+  line-height: 1.55;
+}
+#kumo-guide .label {
+  display: none;
+}
+#kumo-guide .resources {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  font-size: 13px;
+}
+#kumo-guide .resources :is(th, td) {
+  text-align: left;
+  font-weight: 440;
+  line-height: 1.4;
+  color: var(--ink);
+  padding: 14px 8px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  white-space: normal;
+  vertical-align: middle;
+}
+#kumo-guide .resources th {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--mut);
+}
+#kumo-guide .resources :is(th, td):first-child {
+  width: 26%;
+  padding-left: 14px;
+}
+#kumo-guide .resources :is(th, td):nth-child(2) {
+  width: 20%;
+}
+#kumo-guide .reslinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  font-size: 13px;
+}
+#kumo-guide .reslinks a svg,
+#kumo-guide .resources a svg {
+  flex: none;
+}
+#kumo-guide code {
+  color: var(--accent);
+  font:
+    13px/1.55 ui-monospace,
+    monospace;
+  display: block;
+  background: var(--tone);
+  padding: 12px 14px;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+#kumo-guide select {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 14px;
+  padding: 10px;
+  width: 100%;
+}
+@container kl (max-width:845px) {
+  #kumo-guide .cap {
+    gap: 5px;
+  }
+}
+@container kl (max-width:695px) {
+  #kumo-guide .resources,
+  #kumo-guide .resources tbody {
+    display: block;
+  }
+  #kumo-guide .resources thead {
+    display: none;
+  }
+  #kumo-guide .resources tr {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  #kumo-guide .resources tbody tr td:nth-child(n) {
+    width: 100%;
+    border: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 0;
+    font-size: 13px;
+  }
+  #kumo-guide .resources .label {
+    display: inline;
+    color: var(--mut);
+    font-size: 12px;
+    width: 95px;
+    flex: none;
+  }
+  #kumo-guide .resources td:first-child .label {
+    display: none;
+  }
+}
+#kumo-guide .pad {
+  margin: 0 auto;
+  max-width: 1060px;
+}
+#kumo-guide .pad[data-screen="home"] {
+  gap: 0;
+}
+#kumo-guide h1 {
+  font-size: clamp(25px, 3.35cqw, 34px);
+  letter-spacing: -0.032em;
+  font-weight: 640;
+}
+#kumo-guide h2 {
+  font-size: clamp(19px, 2.3cqw, 23px);
+  letter-spacing: -0.027em;
+  font-weight: 640;
+}
+#kumo-guide h3 {
+  font-size: 16px;
+  letter-spacing: -0.018em;
+  font-weight: 640;
+}
+#kumo-guide .over {
+  font-size: 10.5px;
+  letter-spacing: 1.15px;
+}
+#kumo-guide .goal {
+  border-left: 3px solid var(--accent);
+  background: var(--tint);
+}
+#kumo-guide .resources,
+#kumo-guide .diagram,
+#kumo-guide .list {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+#kumo-guide .note {
+  padding: 13px 16px;
+  background: var(--tint);
+}
+@container kl (max-width:830px) {
+  #kumo-guide .pad {
+    padding: 23px 18px;
+  }
+}
+@container kl (max-width:540px) {
+  #kumo-guide .case,
+  #kumo-guide .goal {
+    padding: 15px;
+  }
+  #kumo-guide .pad {
+    padding: 20px 14px;
+  }
+  #kumo-guide .resources {
+    background: transparent;
+    border: 0;
+  }
+  #kumo-guide .resources tr {
+    background: var(--bg);
+    padding: 12px;
+    border: 1px solid var(--line);
+    margin-bottom: 10px;
+    border-radius: 5px;
+  }
+}
+@media (pointer: coarse) {
+  #kumo-guide :is(button, a, select) {
+    min-height: 44px;
+  }
+  #kumo-guide select {
+    font-size: 16px;
+  }
+}
+#kumo-guide .go {
+  background: var(--accent);
+  color: var(--bg);
+}
+#kumo-guide .go:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+#kumo-guide .pad {
+  gap: 18px;
+  padding: clamp(17px, 3cqw, 32px);
+}
+#kumo-guide .goal {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  align-items: baseline;
+  padding: 15px 18px;
+  gap: 5px 12px;
+  line-height: 1.55;
+}
+#kumo-guide .paper {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  display: grid;
+  gap: 14px;
+  padding: clamp(12px, 2cqw, 19px);
+  align-content: start;
+}
+#kumo-guide .guide a,
+#kumo-guide .paper a {
+  font-size: 13px;
+}
+#kumo-guide .go {
+  border-radius: 5px;
+}
+#kumo-guide .secondary {
+  font-weight: 500;
+  border-radius: 5px;
+  padding: 7px 10px;
+}
+#kumo-guide .msg {
+  display: grid;
+  gap: 5px;
+  padding: 12px 15px;
+  border-left: 3px solid var(--edge);
+  background: var(--pale);
+}
+#kumo-guide .types {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+#kumo-guide .types button {
+  display: grid;
+  align-content: start;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  padding: 12px 13px;
+  gap: 5px;
+  font-size: 13px;
+}
+#kumo-guide .types strong {
+  font: 650 clamp(17px, 2.4cqw, 25px)/1.2 var(--f);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+#kumo-guide .types button[aria-pressed="true"] {
+  color: var(--accent);
+  box-shadow: inset 0 -3px var(--accent);
+  background: var(--tint);
+  border-color: var(--green);
+}
+#kumo-guide .types button:hover {
+  border-color: var(--accent);
+}
+#kumo-guide :is(input, select) {
+  margin: 0;
+  font: 13px var(--f);
+  padding: 8px 9px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  width: 100%;
+  min-height: 35px;
+}
+#kumo-guide select {
+  padding-right: 18px;
+}
+#kumo-guide .filters {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#kumo-guide .filters label,
+#kumo-guide .field {
+  font-size: 12px;
+  display: grid;
+  align-items: center;
+  gap: 4px;
+  color: var(--mut);
+  font-weight: 540;
+}
+#kumo-guide .filters label {
+  flex: 1 1 137px;
+}
+#kumo-guide input[type="number"] {
+  width: 72px;
+  text-align: center;
+  -moz-appearance: textfield;
+}
+#kumo-guide .browse {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#kumo-guide .browse :is(td, th) {
+  padding: 8px 7px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: normal;
+  vertical-align: middle;
+}
+#kumo-guide .browse th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mut);
+  background: var(--tone);
+}
+#kumo-guide .browse th button {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#kumo-guide .browse tr:last-child td {
+  border: 0;
+}
+#kumo-guide .browse tbody tr:hover {
+  background: var(--pale);
+}
+#kumo-guide .browse td .textButton {
+  padding: 0;
+  font-weight: 550;
+}
+#kumo-guide button:disabled {
+  opacity: 0.4;
+}
+#kumo-guide .pager {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#kumo-guide .pager .secondary {
+  padding: 5px 9px;
+}
+#kumo-guide .pager input {
+  min-height: 27px;
+  width: 68px;
+  padding: 6px;
+}
+#kumo-guide .timeline {
+  display: grid;
+  gap: 7px;
+}
+#kumo-guide .timeline svg {
+  width: 100%;
+  overflow: visible;
+  display: block;
+}
+#kumo-guide .axis {
+  color: var(--mut);
+  font: 12px var(--f);
+  fill: currentColor;
+}
+#kumo-guide .key {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  color: var(--mut);
+  font-size: 12px;
+}
+#kumo-guide .key span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#kumo-guide .key i {
+  display: inline-block;
+  background: var(--mark);
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+#kumo-guide .key strong {
+  margin-left: auto;
+}
+#kumo-guide details.fold {
+  border: 1px solid var(--line);
+  padding: 13px 16px;
+  border-radius: 6px;
+  background: var(--bg);
+}
+#kumo-guide details.fold summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+#kumo-guide details.fold[open] summary {
+  margin-bottom: 12px;
+}
+#kumo-guide .caption {
+  color: var(--mut);
+  font-size: 13px;
+  line-height: 1.45;
+}
+#kumo-guide .pager button {
+  min-width: 26px;
+}
+#kumo-guide .resources {
+  background: var(--bg);
+}
+#kumo-guide .seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#kumo-guide .seg button {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+#kumo-guide .seg button[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+#kumo-guide .meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+#kumo-guide .meta > b {
+  font-size: 14px;
+}
+#kumo-guide .count {
+  font-size: 13px;
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+#kumo-guide .edge {
+  margin: 0 4px;
+}
+#kumo-guide .sourcegrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+#kumo-guide .sourcegrid .context {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  font-size: 13px;
+  background: var(--tone);
+  padding: 12px 14px;
+  border-radius: 5px;
+}
+@container kl (max-width:845px) {
+  #kumo-guide .types button {
+    font-size: 12px;
+    padding: 11px 8px;
+  }
+  #kumo-guide .browse :is(td, th) {
+    padding: 8px 5px;
+  }
+}
+@container kl (max-width:695px) {
+  #kumo-guide .types {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #kumo-guide .sourcegrid {
+    grid-template-columns: 1fr;
+  }
+  #kumo-guide .goal {
+    grid-template-columns: 1fr;
+    padding: 12px 14px;
+  }
+  #kumo-guide .resources tr {
+    padding: 11px 12px !important;
+  }
+  #kumo-guide .browse,
+  #kumo-guide .browse tbody {
+    display: block;
+  }
+  #kumo-guide .browse thead {
+    display: none;
+  }
+  #kumo-guide .browse tr {
+    display: grid;
+    gap: 6px 8px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    padding: 10px 0;
+  }
+  #kumo-guide .browse td {
+    display: grid;
+    gap: 1px;
+    padding: 0;
+    border: 0;
+    align-content: start;
+  }
+  #kumo-guide .browse td:before {
+    content: attr(data-key);
+    font-size: 11px;
+    color: var(--mut);
+  }
+  #kumo-guide .browse td:first-child {
+    grid-column: span 2;
+  }
+  #kumo-guide .filters label {
+    flex: 1 1 122px;
+  }
+  #kumo-guide .pad {
+    gap: 14px;
+  }
+}
+@container kl (max-width:440px) {
+  #kumo-guide .types {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #kumo-guide .types button:nth-child(5) {
+    grid-column: span 2;
+  }
+  #kumo-guide .types button {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  #kumo-guide .types button:nth-child(5) {
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row;
+  }
+  #kumo-guide .browse tr {
+    grid-template-columns: 1fr 1fr;
+  }
+  #kumo-guide .paper {
+    padding: 12px;
+  }
+  #kumo-guide .resources tbody tr td:nth-child(n) {
+    align-items: start;
+  }
+}
+@media (pointer: coarse) {
+  #kumo-guide :is(button, a, input, select) {
+    min-height: 44px;
+  }
+  #kumo-guide :is(input, select) {
+    font-size: 16px;
+  }
+}
+#kumo-guide .hero {
+  display: grid;
+  padding: 6px 0 1px;
+}
+#kumo-guide .hero h1 {
+  font-size: clamp(25px, 3.55cqw, 37px);
+  letter-spacing: -0.037em;
+  line-height: 1.15;
+}
+#kumo-guide .hero > p {
+  color: var(--mut);
+  font-size: 15px;
+  line-height: 1.6;
+}
+#kumo-guide .hero .goal {
+  grid-template-columns: 1fr;
+  padding: 17px 21px;
+  gap: 6px;
+  margin-top: 6px;
+}
+#kumo-guide .story {
+  background: var(--pale);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  display: grid;
+  gap: 9px;
+  padding: 18px 21px;
+  line-height: 1.6;
+}
+#kumo-guide .journey {
+  display: grid;
+  scroll-margin-top: 16px;
+}
+#kumo-guide .hero {
+  max-width: 900px;
+  gap: 13px;
+}
+#kumo-guide .hero > p {
+  max-width: 87ch;
+}
+#kumo-guide .journey {
+  gap: 10px;
+}
+#kumo-guide .journey > .row {
+  gap: 14px;
+}
+#kumo-guide .journey h2 {
+  font-size: clamp(21px, 2.4cqw, 26px);
+}
+#kumo-guide .trail {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: auto 52px auto;
+  position: relative;
+  margin: 11px 0;
+}
+#kumo-guide .trail:before {
+  grid-column: 2/8;
+  grid-row: 2;
+  content: "";
+  align-self: center;
+  height: 3px;
+  background: linear-gradient(to right, var(--green), var(--accent));
+}
+#kumo-guide .trail .stop {
+  grid-column: var(--n) / span 2;
+  grid-row: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+  gap: 6px;
+  flex-direction: column;
+  padding: 0 9px 23px;
+}
+#kumo-guide .trail .stop:nth-child(even) {
+  grid-row: 3;
+  justify-content: flex-start;
+  padding: 23px 9px 0;
+}
+#kumo-guide .stop .station,
+#kumo-guide .lesson-rail .station {
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: var(--bg);
+  border: 1.5px solid var(--green);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-weight: 650;
+  font-size: 14px;
+}
+#kumo-guide .stop .station {
+  position: absolute;
+  bottom: -43px;
+  left: calc(50% - 17px);
+}
+#kumo-guide .stop:before {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  height: 27px;
+  width: 1px;
+  background: var(--green);
+}
+#kumo-guide .stop:nth-child(even):before {
+  top: -10px;
+  bottom: auto;
+}
+#kumo-guide .stop:nth-child(even) .station {
+  top: -43px;
+  bottom: auto;
+}
+#kumo-guide .stop .cap {
+  font: 600 12.5px/1.4 var(--f);
+  color: var(--accent);
+  align-items: center;
+  justify-content: center;
+}
+#kumo-guide .stop .cap svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+#kumo-guide .stop strong {
+  font-size: 16px;
+  line-height: 1.27;
+  text-wrap: balance;
+  letter-spacing: -0.025em;
+}
+#kumo-guide .stop .desc {
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--mut);
+  text-wrap: pretty;
+}
+#kumo-guide .stop:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#kumo-guide .stop:is(:hover, :focus-visible) .station,
+#kumo-guide .stop:first-child .station,
+#kumo-guide .lesson-rail button[aria-pressed="true"] .station {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 0 0 4px var(--tint);
+}
+#kumo-guide .pad:has(.split-view) {
+  max-width: 1320px;
+  padding: clamp(12px, 2cqw, 24px);
+  gap: 18px;
+}
+#kumo-guide .lesson-rail {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  position: relative;
+}
+#kumo-guide .lesson-rail:before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  height: 1px;
+  left: 7.14%;
+  right: 7.14%;
+  background: var(--edge);
+}
+#kumo-guide .lesson-rail button {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  align-items: center;
+  gap: 7px;
+  text-align: center;
+  line-height: 1.25;
+  font-size: 12.5px;
+  color: var(--mut);
+  font-weight: 550;
+}
+#kumo-guide .lesson-rail .station {
+  width: 25px;
+  height: 25px;
+  font: 550 12px var(--mono);
+  border: 1px solid var(--edge);
+}
+#kumo-guide .lesson-rail button:is(:hover, [aria-pressed="true"]) {
+  color: var(--accent);
+  font-weight: 650;
+}
+#kumo-guide .lesson-rail button:hover .station {
+  border: 2px solid var(--accent);
+}
+#kumo-guide .intro {
+  display: grid;
+  gap: 7px;
+}
+#kumo-guide .intro h1 {
+  font-size: clamp(20px, 2.3cqw, 25px);
+  font-weight: 620;
+  letter-spacing: -0.034em;
+}
+#kumo-guide .intro p {
+  color: var(--mut);
+  font-size: 13.5px;
+  line-height: 1.6;
+  max-width: 110ch;
+}
+#kumo-guide .case-note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  font-size: 12px;
+  color: var(--mut);
+}
+#kumo-guide .case-note b {
+  color: var(--accent);
+}
+#kumo-guide .split-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 7px;
+  overflow: hidden;
+}
+#kumo-guide .diagram-panel {
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+#kumo-guide .explanation {
+  display: flex;
+  flex-direction: column;
+}
+#kumo-guide .panel-heading {
+  padding: 13px 17px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px 10px;
+  font-size: 13px;
+  flex-wrap: wrap;
+  color: var(--mut);
+  min-height: 47px;
+}
+#kumo-guide .panel-heading strong {
+  color: var(--ink);
+}
+#kumo-guide .panel-heading button {
+  color: var(--link);
+  font-size: 12px;
+}
+#kumo-guide .panel-heading .mut {
+  font-size: 12px;
+}
+#kumo-guide .diagram-body {
+  display: grid;
+  align-content: center;
+  gap: 17px;
+  flex: 1;
+  padding: clamp(12px, 2cqw, 24px);
+  background:
+    radial-gradient(var(--dots) 0.8px, transparent 1px) 0 0 / 20px 20px,
+    var(--canvas);
+}
+#kumo-guide .flow-diagram {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6% minmax(0, 1fr) 6% minmax(0, 1fr);
+  align-items: stretch;
+}
+#kumo-guide .connector {
+  display: block;
+  width: 100%;
+  height: 16px;
+  align-self: center;
+  color: var(--green);
+}
+#kumo-guide .flow-block {
+  padding: 12px 5px 13px;
+  border: 1px solid color-mix(in srgb, var(--mut) 44%, var(--bg));
+  background: var(--bg);
+  border-radius: 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  line-height: 1.32;
+  justify-content: flex-start;
+}
+#kumo-guide .flow-block .block-label {
+  font: 600 10px/1.25 var(--f);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+#kumo-guide .flow-block strong {
+  font-size: 14px;
+  text-wrap: balance;
+  font-weight: 620;
+  letter-spacing: -0.2px;
+}
+#kumo-guide .flow-block.central {
+  border-color: var(--green);
+}
+#kumo-guide .flow-block.central strong {
+  color: var(--accent);
+}
+#kumo-guide .flow-block[aria-pressed="true"],
+#kumo-guide .miniUnit[aria-pressed="true"] {
+  background: var(--tint);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1.5px var(--accent);
+}
+#kumo-guide .flow-block:hover {
+  border-color: var(--accent);
+}
+#kumo-guide .flow-block svg {
+  color: var(--accent);
+  width: 95%;
+  max-width: 110px;
+  height: 58px;
+}
+#kumo-guide .observation {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  padding: 14px 16px;
+  gap: 10px;
+}
+#kumo-guide .observation .eyebrow {
+  font-size: 12px;
+  font-weight: 650;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#kumo-guide .eyebrow span {
+  color: var(--mut);
+  font-weight: 450;
+}
+#kumo-guide .metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 7px;
+}
+#kumo-guide .metrics > span {
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  color: var(--mut);
+  font-size: 12px;
+  flex: 1 1 78px;
+  border-right: 1px solid var(--line);
+  padding: 0 6px 0 0;
+}
+#kumo-guide .metrics > span:last-child {
+  border-right: 0;
+}
+#kumo-guide .metrics b {
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 650;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+#kumo-guide .observation p {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--mut);
+}
+#kumo-guide .observation svg {
+  width: 100%;
+  height: 62px;
+}
+#kumo-guide .timelog {
+  display: grid;
+  grid-template-columns: max-content auto;
+  gap: 5px 12px;
+  font-size: 12.5px;
+}
+#kumo-guide .timelog span {
+  color: var(--mut);
+}
+#kumo-guide .comparison {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--mut);
+}
+#kumo-guide .comparison b {
+  color: var(--ink);
+}
+#kumo-guide .comparison button {
+  font-size: 13px;
+  color: var(--link);
+  font-weight: 570;
+}
+#kumo-guide .lesson-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  flex: 1;
+  padding: clamp(15px, 2.05cqw, 24px);
+  font-size: 13.5px;
+  line-height: 1.68;
+}
+#kumo-guide .lesson-copy h2 {
+  font-size: clamp(18px, 1.7cqw, 20px);
+  font-weight: 620;
+  text-wrap: balance;
+  line-height: 1.22;
+  letter-spacing: -0.027em;
+}
+#kumo-guide .lesson-copy .takeaway {
+  border-left: 2px solid var(--green);
+  padding: 11px 14px;
+  background: var(--pale);
+  font-size: 13px;
+  line-height: 1.63;
+}
+#kumo-guide .walkthrough {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 9px;
+  border-top: 1px solid var(--line);
+  padding: 13px 16px;
+}
+#kumo-guide .walkthrough .go {
+  padding: 9px 12px;
+  font-size: 13px;
+}
+#kumo-guide .walkthrough .textButton {
+  font-size: 13px;
+}
+#kumo-guide .lessonFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+}
+#kumo-guide .lessonFooter button {
+  font-size: 13px;
+}
+#kumo-guide .lessonFooter button:last-child {
+  color: var(--accent);
+  font-weight: 600;
+}
+#kumo-guide .lessonFooter button:hover,
+#kumo-guide .comparison button:hover,
+#kumo-guide .panel-heading button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#kumo-guide .miniUnit,
+#kumo-guide .mobile-controls {
+  display: none;
+}
+#kumo-guide .guideLabel {
+  display: flex;
+  align-items: center;
+  gap: 7px 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--mut);
+}
+#kumo-guide .guideLabel b {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--accent);
+  letter-spacing: 0.09em;
+}
+#kumo-guide .references {
+  font-size: 12px;
+  color: var(--mut);
+  display: flex;
+  align-items: center;
+  gap: 5px 15px;
+  flex-wrap: wrap;
+}
+#kumo-guide .references a {
+  font-size: 12.5px;
+}
+#kumo-guide .panel-heading button[aria-pressed="true"],
+#kumo-guide .comparison button[aria-pressed="true"] {
+  color: var(--accent);
+  font-weight: 650;
+  text-decoration: underline;
+}
+#kumo-guide .datasetAction {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+#kumo-guide .datasetAction span {
+  font-size: 12px;
+  color: var(--mut);
+  max-width: 52ch;
+}
+#kumo-guide .flow-block .compact {
+  display: none;
+}
+@container kl (max-width:880px) {
+  #kumo-guide .stop strong {
+    font-size: 15px;
+  }
+  #kumo-guide .stop .desc {
+    font-size: 12.5px;
+  }
+  #kumo-guide .lesson-copy {
+    padding: 15px;
+    gap: 11px;
+  }
+  #kumo-guide .panel-heading {
+    padding: 12px;
+  }
+  #kumo-guide .diagram-body {
+    padding: 12px;
+    gap: 15px;
+  }
+  #kumo-guide .flow-block strong {
+    font-size: 13px;
+  }
+  #kumo-guide .flow-block svg {
+    height: 47px;
+  }
+  #kumo-guide .flow-block {
+    gap: 7px;
+    padding: 11px 5px;
+  }
+  #kumo-guide .observation {
+    padding: 12px;
+  }
+  #kumo-guide .metrics > span {
+    flex-basis: 63px;
+  }
+  #kumo-guide .walkthrough {
+    padding: 11px;
+  }
+  #kumo-guide .lesson-rail button {
+    font-size: 12px;
+  }
+}
+@container kl (max-width:615px) {
+  #kumo-guide .trail {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  #kumo-guide .trail:before {
+    position: absolute;
+    width: 2px;
+    left: 16px;
+    top: 22px;
+    bottom: 56px;
+    height: auto;
+  }
+  #kumo-guide .trail .stop,
+  #kumo-guide .trail .stop:nth-child(even) {
+    flex-direction: column;
+    align-items: start;
+    text-align: left;
+    gap: 4px;
+    padding: 2px 0 20px 53px;
+  }
+  #kumo-guide .trail .stop .station,
+  #kumo-guide .trail .stop:nth-child(even) .station {
+    left: 0;
+    top: 1px;
+    bottom: auto;
+  }
+  #kumo-guide .trail .stop:before {
+    display: none;
+  }
+  #kumo-guide .trail .stop:last-child {
+    background: var(--tone);
+  }
+  #kumo-guide .trail .stop .desc {
+    font-size: 13.5px;
+  }
+}
+@container kl (max-width:735px) {
+  #kumo-guide .hero .goal,
+  #kumo-guide .story {
+    padding: 14px;
+  }
+  #kumo-guide .split-view {
+    grid-template-columns: 52% 48%;
+  }
+  #kumo-guide .panel-heading {
+    gap: 4px;
+    font-size: 12px;
+  }
+  #kumo-guide .flow-block .full {
+    display: none;
+  }
+  #kumo-guide .flow-block .compact {
+    display: inline;
+  }
+  #kumo-guide .flow-block {
+    padding: 8px 4px;
+  }
+  #kumo-guide .flow-block .block-label {
+    letter-spacing: 0;
+    font-size: 9px;
+  }
+  #kumo-guide .flow-block svg {
+    height: 42px;
+  }
+  #kumo-guide .flow-block strong {
+    font-size: 12px;
+  }
+  #kumo-guide .lesson-copy {
+    font-size: 13.5px;
+    line-height: 1.54;
+  }
+  #kumo-guide .panel-heading span.mut {
+    display: none;
+  }
+
+  #kumo-guide .lesson-rail button {
+    font-size: 11px;
+  }
+  #kumo-guide .diagram-body {
+    align-content: start;
+    padding: 11px;
+    gap: 13px;
+  }
+  #kumo-guide .observation {
+    padding: 10px;
+    gap: 9px;
+  }
+  #kumo-guide .metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  #kumo-guide .metrics > span {
+    border-right: none;
+  }
+}
+@container kl (max-width:615px) {
+  #kumo-guide .lesson-rail .rname {
+    display: none;
+  }
+  #kumo-guide .lesson-rail button {
+    padding: 6px 0;
+  }
+  #kumo-guide .lesson-rail:before {
+    top: 18px;
+  }
+  #kumo-guide .split-view {
+    grid-template-columns: 44% 56%;
+  }
+  #kumo-guide .flow-block {
+    display: none;
+  }
+  #kumo-guide .miniUnit {
+    display: flex;
+    width: 100%;
+    gap: 5px;
+    padding: 7px 6px;
+    align-items: center;
+    font-size: 12px;
+    color: var(--ink);
+    line-height: 1.35;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+  }
+  #kumo-guide .miniUnit span {
+    font-weight: 600;
+    color: var(--accent);
+  }
+  #kumo-guide .mobile-controls {
+    display: grid;
+    gap: 6px;
+  }
+  #kumo-guide .flow-diagram {
+    grid-template-columns: 1fr 10% 1fr 10% 1fr;
+    align-items: center;
+  }
+  #kumo-guide .flow-diagram .mobileGlyph {
+    display: block;
+  }
+  #kumo-guide .mobileGlyph svg {
+    display: block;
+    color: var(--accent);
+    width: 100%;
+  }
+  #kumo-guide .lesson-copy h2 {
+    font-size: 17px;
+  }
+  #kumo-guide .lesson-copy {
+    padding: 11px;
+    gap: 10px;
+  }
+  #kumo-guide .panel-heading {
+    padding: 10px;
+  }
+  #kumo-guide .lesson-copy .takeaway {
+    padding: 8px;
+  }
+  #kumo-guide .walkthrough {
+    padding: 10px;
+  }
+  #kumo-guide .diagram-body {
+    padding: 11px;
+    gap: 11px;
+  }
+  #kumo-guide .panel-heading .mut {
+    display: none;
+  }
+  #kumo-guide .metrics {
+    grid-template-columns: 1fr;
+  }
+  #kumo-guide .observation .timelog {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+  #kumo-guide .metrics b {
+    font-size: 14px;
+  }
+  #kumo-guide .pad:has(.split-view) {
+    padding: 9px;
+    gap: 10px;
+  }
+}
+@container kl (min-width:616px) {
+  #kumo-guide .mobileGlyph {
+    display: none;
+  }
+}
+@container kl (max-width:410px) {
+  #kumo-guide .lesson-copy {
+    padding: 9px;
+    font-size: 13px;
+  }
+  #kumo-guide .panel-heading {
+    padding: 8px;
+  }
+  #kumo-guide .diagram-body {
+    padding: 8px;
+  }
+  #kumo-guide .observation {
+    padding: 7px;
+  }
+  #kumo-guide .panel-heading strong {
+    font-size: 12px;
+  }
+  #kumo-guide .walkthrough {
+    padding: 8px;
+  }
+  #kumo-guide .panel-heading span.mut {
+    display: none;
+  }
+  #kumo-guide .intro p {
+    font-size: 13px;
+  }
+  #kumo-guide .comparison button {
+    font-size: 12px;
+  }
+}
+@media (pointer: coarse) {
+  #kumo-guide
+    :is(
+      .lesson-rail button,
+      .miniUnit,
+      .walkthrough button,
+      .panel-heading button,
+      .lessonFooter button
+    ) {
+    min-height: 44px;
+  }
+}
+#kumo-guide main:focus,
+#kumo-guide [tabindex="-1"]:focus {
+  outline: none;
+}
+#kumo-guide button:disabled {
+  cursor: default;
+}
+#kumo-guide input:focus-visible,
+#kumo-guide summary:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+#kumo-guide .run-panel {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 15px 18px;
+}
+#kumo-guide .run-panel summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+}
+#kumo-guide .run-panel[open] summary {
+  margin-bottom: 12px;
+}
+#kumo-guide .run-panel .stack {
+  max-width: 80ch;
+  justify-items: start;
+  gap: 12px;
+}
+#kumo-guide .run-panel code {
+  font-size: 13px;
+}
+#kumo-guide .run-panel p code {
+  display: inline;
+  padding: 2px 5px;
+}
+#kumo-guide .journey {
+  margin-top: 28px;
+}
+#kumo-guide .score {
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+#kumo-guide .observation .score {
+  font-size: 15px;
+}
+#kumo-guide .status-error {
+  color: light-dark(#a63142, #ffb0ba);
+}
+#kumo-guide .miniUnit[aria-pressed="true"] {
+  border-color: var(--green);
+}
+#kumo-guide .decision {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#kumo-guide .decision button {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+#kumo-guide .decision button:hover {
+  border-color: var(--green);
+}
+#kumo-guide .observed {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+#kumo-guide .references svg {
+  flex: none;
+}
+#kumo-guide .flow-diagram .connector {
+  width: 100%;
+}
+@container kl (max-width:615px) {
+  #kumo-guide .decision button {
+    width: 100%;
+    text-align: center;
+  }
+  #kumo-guide .metrics b {
+    font-size: 14px;
+  }
+}
+
+#kumo-guide .diagram-body:has(.official-figure) {
+  padding: clamp(10px, 1.45cqw, 20px);
+}
+#kumo-guide .comparison .algorithmShortcut {
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--accent);
+}
+#kumo-guide .source-list {
+  display: grid;
+  align-content: center;
+  gap: 10px;
+}
+#kumo-guide .source-list a {
+  padding: 12px 15px;
+  display: grid;
+  gap: 5px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 6px;
+  font-size: 13px;
+}
+#kumo-guide .source-list a span {
+  color: var(--ink);
+}
+#kumo-guide .source-list strong,
+#kumo-guide .symbol {
+  font-family: ui-monospace, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  display: block;
+}
+#kumo-guide .lesson-copy code {
+  display: inline;
+  padding: 0 3px;
+  font-size: 12px;
+}
+#kumo-guide .questions {
+  display: grid;
+  align-content: start;
+  padding: 8px;
+}
+#kumo-guide .questions button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 9px;
+  font-size: 13px;
+  border-radius: 5px;
+}
+#kumo-guide .questions button span {
+  flex: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+#kumo-guide .questions button:is([aria-current], :hover) {
+  background: var(--tint);
+  color: var(--accent);
+}
+#kumo-guide .moving-data {
+  stroke-dasharray: 7 93;
+  animation: travel 1.25s linear 2;
+}
+@keyframes travel {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@container kl (max-width:740px) {
+  #kumo-guide .comparison .algorithmShortcut {
+    margin-left: 0;
+  }
+
+  #kumo-guide .source-list a {
+    padding: 9px;
+    font-size: 12px;
+  }
+  #kumo-guide .questions button {
+    padding: 7px 3px;
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #kumo-guide .moving-data {
+    display: none;
+    animation: none;
+  }
+  #kumo-guide .svelte-flow * {
+    transition: none !important;
+  }
+}
+
+/* Step 4 keeps its illustration and the matching explanation side by side. */
+#kumo-guide .inside .panel-heading {
+  min-height: 50px;
+  padding-block: 8px;
+}
+#kumo-guide .inside .diagram-body.animation {
+  background: var(--bg);
+  padding: 0;
+  align-content: start;
+}
+#kumo-guide .inside .figure-context {
+  font: 11.5px/1.4 var(--mono);
+}
+#kumo-guide .inside .modes {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--tone);
+  padding: 2px;
+}
+#kumo-guide .inside .modes button {
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mut);
+  font-weight: 560;
+  border-radius: 3px;
+}
+#kumo-guide .inside .modes button:hover {
+  text-decoration: none;
+  color: var(--accent);
+}
+#kumo-guide .inside .modes button[aria-pressed="true"] {
+  background: var(--bg);
+  color: var(--accent);
+  text-decoration: none;
+  box-shadow: 0 1px 3px #0f384222;
+}
+@container kl (max-width: 760px) {
+  #kumo-guide .inside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #kumo-guide .inside .diagram-panel {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  #kumo-guide .inside .lesson-copy {
+    padding: 14px;
+  }
+  #kumo-guide .inside .modes button {
+    padding: 4px 6px;
+  }
+}
+
+@container kl (max-width: 960px) {
+  #kumo-guide .inside .figure-context {
+    display: none;
+  }
+}
+@container kl (max-width: 360px) {
+  #kumo-guide .inside .modes svg {
+    display: none;
+  }
+}

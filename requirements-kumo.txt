@@ -1,0 +1,5 @@
+# Install with uv pip install --torch-backend cpu -r requirements-kumo.txt
+structured-data-models==0.4.0
+torch==2.16.0+cpu
+pandas==3.1.2
+huggingface-hub==2.8.0
